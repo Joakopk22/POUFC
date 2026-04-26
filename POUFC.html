@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POUFC | Oficial</title>
+
+<style>
+:root{
+    --rojo:#ff0000;
+    --negro:#000;
+    --gris:#111;
+}
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: radial-gradient(circle,#1a0000,#000);
+    color:white;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:30px 20px;
+}
+
+header img{
+    width:140px;
+    border-radius:10px;
+}
+
+h1{
+    margin:10px 0;
+    font-size:3rem;
+    letter-spacing:2px;
+}
+
+.sub{
+    color:var(--rojo);
+    font-weight:bold;
+    letter-spacing:5px;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:center;
+    background:#000;
+    border-top:1px solid #222;
+}
+
+nav button{
+    background:none;
+    border:none;
+    color:#555;
+    padding:15px 25px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+nav button.active{
+    color:white;
+    background:var(--rojo);
+}
+
+/* SECCIONES */
+section{
+    display:none;
+    padding:30px;
+    max-width:1000px;
+    margin:auto;
+}
+
+section.active{
+    display:block;
+}
+
+.title{
+    font-size:2rem;
+    border-bottom:4px solid var(--rojo);
+    display:inline-block;
+    margin-bottom:20px;
+}
+
+/* JUGADORES */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:var(--gris);
+    padding:20px;
+    border-left:4px solid #222;
+}
+
+.card:hover{
+    border-left:4px solid var(--rojo);
+}
+
+.card h3{
+    margin:0;
+    font-size:1.5rem;
+}
+
+.card p{
+    color:var(--rojo);
+    font-weight:bold;
+}
+
+/* INFO */
+.row{
+    background:#111;
+    margin:10px 0;
+    padding:15px;
+    border-left:4px solid var(--rojo);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    font-size:0.8rem;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <!-- PONÉ TU IMAGEN ACÁ -->
+    <img src="logo.png" alt="POUFC Logo">
+    <h1>POUFC</h1>
+    <div class="sub">REDENCIÓN</div>
+</header>
+
+<nav>
+    <button class="active" onclick="show('inicio',this)">Inicio</button>
+    <button onclick="show('jugadores',this)">Jugadores</button>
+    <button onclick="show('equipo',this)">Equipo</button>
+    <button onclick="show('noticias',this)">Noticias</button>
+</nav>
+
+<section id="inicio" class="active">
+    <h2 class="title">Inicio</h2>
+    <p>
+        Equipo de fútbol formado por estudiantes de la Técnica N.º 2 de Mar del Plata.
+    </p>
+    <p>
+        POUFC representa la amistad, la lealtad y la competencia dentro del ámbito escolar.
+    </p>
+</section>
+
+<section id="jugadores">
+    <h2 class="title">Jugadores</h2>
+    <div class="grid">
+        <div class="card"><h3>Benja</h3><p>El Motor</p></div>
+        <div class="card"><h3>Joako</h3><p>La Gambeta (DT y delantero)</p></div>
+        <div class="card"><h3>Tiziano</h3><p>El Muro</p></div>
+        <div class="card"><h3>Dylan</h3><p>El Rayo ⚡</p></div>
+    </div>
+</section>
+
+<section id="equipo">
+    <h2 class="title">Equipo</h2>
+    <div class="row">Ubicación: Técnica N.º 2, Mar del Plata</div>
+    <div class="row">Tipo: Equipo escolar</div>
+    <div class="row">Director Técnico: Joako</div>
+    <div class="row">Estilo: Juego competitivo basado en trabajo en equipo</div>
+</section>
+
+<section id="noticias">
+    <h2 class="title">Noticias</h2>
+    <div class="row">Revancha 4-2 vs Barrio Nuevo</div>
+    <div class="row">Semifinales el sábado 1</div>
+    <div class="row">Katja abandona el proyecto</div>
+</section>
+
+<footer>
+    © 2026 POUFC - Equipo escolar
+</footer>
+
+<script>
+function show(id,btn){
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+    document.getElementById(id).classList.add("active");
+    btn.classList.add("active");
+}
+</script>
+
+</body>
+</html>
